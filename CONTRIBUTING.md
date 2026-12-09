@@ -80,7 +80,7 @@ paragraph to justify, it probably needs an issue first.
 ## Reporting bugs
 
 Use the bug report template. A minimal `.fe` file plus the output of
-`--dump-tokens` or `--dump-ast` (when available) is worth a thousand words.
+`--dump-tokens` or `--dump-ast` is worth a thousand words.
 
 ## License
 

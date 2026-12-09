@@ -14,9 +14,18 @@ vocabulary.
 ## Status
 
 **Phase 1 of 6 is in progress** (lexer, AST, parser). Specification v0.4.0 is
-frozen. The CMake build system is in place, but `ferrumc` does not compile
-anything yet (it only prints its version). Everything below describes the
-target, not the present.
+frozen. The lexer, AST and parser exist and `ferrumc` can dump the tokens and
+the syntax tree of a file, but it does not compile anything yet (code
+generation starts in Phase 2). Everything below describes the target, not the
+present.
+
+Try what exists today:
+
+```sh
+cmake -S . -B build && cmake --build build
+echo 'opus main() -> i32 { redde 0 }' | ./build/ferrumc --dump-ast -
+./build/ferrumc --dump-tokens some_file.fe
+```
 
 ## The niche
 
@@ -93,8 +102,7 @@ tests/              Tests, run with ctest
 .github/            Issue and pull request templates
 ```
 
-The lexer, AST, parser and examples (`examples/`) arrive in the following
-commits.
+Examples (`examples/`) arrive in the next commit.
 
 ## Contributing
 

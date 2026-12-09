@@ -1,18 +1,13 @@
-// Placeholder entry point. The real CLI (--dump-tokens, --dump-ast) replaces
-// this file when the printer and CLI land (Phase 1, step F).
+#include <iostream>
+#include <string>
+#include <vector>
 
-#include <cstdio>
-#include <cstring>
-
-#include "Version.h"
+#include "cli/Cli.h"
 
 int main(int argc, char** argv) {
-    if (argc == 2 && std::strcmp(argv[1], "--version") == 0) {
-        std::printf("ferrumc %s\n", ferrum::version());
-        return 0;
+    std::vector<std::string> args;
+    for (int i = 1; i < argc; ++i) {
+        args.emplace_back(argv[i]);
     }
-
-    std::fprintf(stderr, "ferrumc %s: not implemented yet (Phase 1 in progress)\n",
-                 ferrum::version());
-    return 1;
+    return ferrum::runCli(args, std::cin, std::cout, std::cerr);
 }
